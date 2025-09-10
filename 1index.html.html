@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitZone Gym - Nashik | Premium Fitness Center</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: rgb(10, 10, 10);
+            --text: rgb(255, 255, 255);
+            --secondary-text: rgb(255, 255, 255);
+            --muted: rgb(204, 204, 204);
+            --elevated: rgb(26, 26, 26);
+            --border: rgb(51, 51, 51);
+            --accent: rgb(255, 107, 53);
+            --accent-contrast: #ffffff;
+            --hero-overlay-alpha: 0.70;
+            --header-opaque-alpha: 0.95;
+            --header-opaque-alpha-scrolled: 0.98;
+        }
+
+        /* Option 1: Neutral and Timeless */
+        .theme-neutral {
+            --bg: rgb(255, 255, 255); /* New primary background color for a timeless look */
+            --text: rgb(20, 20, 20); /* Main body text readable on light background */
+            --secondary-text: rgb(100, 100, 100); /* Headlines and key text */
+            --muted: rgb(140, 140, 140); /* Muted/tertiary text */
+            --elevated: rgb(248, 248, 248); /* Cards/raised sections background */
+            --border: rgb(225, 225, 225); /* Subtle borders on light bg */
+            --accent: rgb(180, 160, 145); /* Accent/highlight for CTAs and links */
+            --accent-contrast: #ffffff; /* Text color on accent backgrounds */
+            --hero-overlay-alpha: 0.18; /* Softer overlay on light theme */
+            --header-opaque-alpha: 1.00; /* Solid header on light theme */
+            --header-opaque-alpha-scrolled: 1.00; /* Solid header on scroll */
+        }
+
+        /* Option 2: Luxurious and Dramatic */
+        .theme-luxury {
+            --bg: rgb(20, 20, 20); /* New primary background color for a bold, dramatic look */
+            --text: rgb(230, 230, 230); /* Main body text on dark background */
+            --secondary-text: rgb(255, 255, 255); /* Headlines and primary text for contrast */
+            --muted: rgb(170, 170, 170); /* Muted/tertiary text on dark bg */
+            --elevated: rgb(26, 26, 26); /* Elevated surfaces slightly lighter */
+            --border: rgb(51, 51, 51); /* Subtle borders on dark bg */
+            --accent: rgb(218, 165, 32); /* Accent/highlight with opulent tone */
+            --accent-contrast: #141414; /* Text color on accent backgrounds */
+            --hero-overlay-alpha: 0.70; /* Stronger overlay retains drama */
+            --header-opaque-alpha: 0.95; /* Opaque dark header */
+            --header-opaque-alpha-scrolled: 0.98; /* Slightly more opaque on scroll */
+        }
+
+        /* Option 3: Russet & Earthy */
+        .theme-russet {
+            --bg: rgb(245, 240, 230); /* New primary background color (creamy white) for soft, clean foundation */
+            --text: rgb(101, 54, 30); /* New primary text color (deep russet) for readability */
+            --secondary-text: rgb(101, 54, 30); /* Headlines/subheadings in deep russet */
+            --muted: rgb(140, 120, 110); /* Muted/tertiary text harmonized with russet */
+            --elevated: rgb(250, 247, 241); /* Elevated surfaces slightly lighter than base */
+            --border: rgb(230, 222, 210); /* Subtle borders on light earthy background */
+            --accent: rgb(170, 88, 62); /* Accent/highlight (terracotta) for CTAs and links */
+            --accent-contrast: #ffffff; /* Text color on accent backgrounds */
+            --hero-overlay-alpha: 0.14; /* Soft overlay for imagery */
+            --header-opaque-alpha: 1.00; /* Solid header on light theme */
+            --header-opaque-alpha-scrolled: 1.00; /* Solid header when scrolled */
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, var(--header-opaque-alpha));
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--secondary-text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .cta-button {
+            background: var(--accent);
+            color: var(--accent-contrast);
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, var(--hero-overlay-alpha)), rgba(0, 0, 0, var(--hero-overlay-alpha))), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23111" width="1200" height="800"/><g fill="%23333"><circle cx="200" cy="200" r="2"/><circle cx="400" cy="150" r="1.5"/><circle cx="600" cy="300" r="2.5"/><circle cx="800" cy="100" r="1"/><circle cx="1000" cy="250" r="2"/><circle cx="300" cy="500" r="1.5"/><circle cx="500" cy="450" r="2"/><circle cx="700" cy="550" r="1"/><circle cx="900" cy="400" r="2.5"/><circle cx="1100" cy="600" r="1.5"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-text);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: var(--muted);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--accent-contrast);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            padding: 15px 30px;
+            border: 2px solid var(--accent);
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: var(--elevated);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: var(--accent);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--elevated);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-text);
+        }
+
+        .feature-card p {
+            color: var(--muted);
+        }
+
+        /* Classes Section */
+        .classes {
+            padding: 100px 0;
+            background: var(--bg);
+        }
+
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .class-card {
+            background: var(--elevated);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .class-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .class-image {
+            height: 200px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--accent-contrast);
+        }
+
+        .class-content {
+            padding: 1.5rem;
+        }
+
+        .class-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .class-content p {
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .class-time {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Membership Section */
+        .membership {
+            padding: 100px 0;
+            background: var(--elevated);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: var(--elevated);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary-text);
+            margin-bottom: 1rem;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--muted);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: var(--bg);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-right: 1rem;
+            width: 30px;
+        }
+
+        .contact-form {
+            background: var(--elevated);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-text);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .social-links {
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-text);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body class="theme-russet">
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">FitZone</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#classes">Classes</a></li>
+                <li><a href="#membership">Membership</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#membership" class="cta-button">Join Now</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Transform Your Body</h1>
+                <p>Join Nashik's Premier Fitness Center</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary">Start Your Journey</button>
+                    <button class="btn-secondary">View Classes</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose FitZone?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Modern Equipment</h3>
+                    <p>State-of-the-art fitness equipment from leading brands to help you achieve your goals.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Expert Trainers</h3>
+                    <p>Certified personal trainers with years of experience to guide you on your fitness journey.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>24/7 Access</h3>
+                    <p>Work out anytime that suits your schedule with our 24/7 gym access.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Safe Environment</h3>
+                    <p>Clean, sanitized, and safe workout environment with proper safety protocols.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section id="classes" class="classes">
+        <div class="container">
+            <h2 class="section-title">Our Classes</h2>
+            <div class="classes-grid">
+                <div class="class-card">
+                    <div class="class-image">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="class-content">
+                        <h3>HIIT Training</h3>
+                        <p>High-intensity interval training to burn calories and build endurance.</p>
+                        <div class="class-time">Mon, Wed, Fri - 6:00 PM</div>
+                    </div>
+                </div>
+                <div class="class-card">
+                    <div class="class-image">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="class-content">
+                        <h3>Yoga & Meditation</h3>
+                        <p>Relax and strengthen your mind and body with our yoga sessions.</p>
+                        <div class="class-time">Tue, Thu - 7:00 PM</div>
+                    </div>
+                </div>
+                <div class="class-card">
+                    <div class="class-image">
+                        <i class="fas fa-weight"></i>
+                    </div>
+                    <div class="class-content">
+                        <h3>Weight Training</h3>
+                        <p>Build muscle and strength with our guided weight training programs.</p>
+                        <div class="class-time">Daily - 5:00 AM to 10:00 PM</div>
+                    </div>
+                </div>
+                <div class="class-card">
+                    <div class="class-image">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <div class="class-content">
+                        <h3>Cardio Blast</h3>
+                        <p>High-energy cardio workouts to improve your cardiovascular health.</p>
+                        <div class="class-time">Mon, Wed, Fri - 7:30 PM</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Section -->
+    <section id="membership" class="membership">
+        <div class="container">
+            <h2 class="section-title">Membership Plans</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Basic</h3>
+                    <div class="price">₹2,999<span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li>Gym Access</li>
+                        <li>Basic Equipment</li>
+                        <li>Locker Facility</li>
+                        <li>Group Classes</li>
+                    </ul>
+                    <button class="btn-primary">Choose Plan</button>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Premium</h3>
+                    <div class="price">₹4,999<span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li>All Basic Features</li>
+                        <li>Personal Trainer</li>
+                        <li>Nutrition Counseling</li>
+                        <li>24/7 Access</li>
+                        <li>Sauna & Steam</li>
+                    </ul>
+                    <button class="btn-primary">Choose Plan</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Elite</h3>
+                    <div class="price">₹7,999<span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li>All Premium Features</li>
+                        <li>Unlimited Classes</li>
+                        <li>Guest Passes</li>
+                        <li>Priority Booking</li>
+                        <li>Monthly Assessment</li>
+                    </ul>
+                    <button class="btn-primary">Choose Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Visit Our Gym</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Address:</strong><br>
+                            Near City Center, Nashik<br>
+                            Maharashtra, India
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone:</strong><br>
+                            +91 98765 43210
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email:</strong><br>
+                            info@fitzone-nashik.com
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Hours:</strong><br>
+                            Mon-Sun: 5:00 AM - 11:00 PM
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>&copy; 2024 FitZone Gym, Nashik. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="themeToggle" style="position:fixed;right:16px;bottom:16px;z-index:1100;padding:10px 12px;border-radius:20px;border:1px solid var(--border);background:var(--elevated);color:var(--secondary-text);cursor:pointer;">Toggle Theme</button>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Theme toggle + header background based on theme variables (cycle russet → neutral → luxury)
+        (function() {
+            const THEMES = ['theme-russet', 'theme-neutral', 'theme-luxury'];
+            const body = document.body;
+            const saved = localStorage.getItem('theme');
+            const initial = THEMES.includes(saved) ? saved : (body.classList.contains('theme-russet') ? 'theme-russet' : 'theme-neutral');
+            body.classList.remove(...THEMES);
+            body.classList.add(initial);
+
+            const toggle = document.getElementById('themeToggle');
+            if (toggle) {
+                toggle.addEventListener('click', () => {
+                    const currentIndex = THEMES.findIndex(t => body.classList.contains(t));
+                    const next = THEMES[(currentIndex + 1) % THEMES.length];
+                    body.classList.remove(...THEMES);
+                    body.classList.add(next);
+                    localStorage.setItem('theme', next);
+                    updateHeaderBackground();
+                });
+            }
+
+            function cssVar(name) {
+                return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+            }
+
+            function updateHeaderBackground() {
+                const header = document.querySelector('header');
+                if (!header) return;
+                const scrolled = window.scrollY > 100;
+                const alpha = cssVar(scrolled ? '--header-opaque-alpha-scrolled' : '--header-opaque-alpha') || '1';
+                header.style.background = `rgba(0, 0, 0, ${alpha})`;
+            }
+
+            window.addEventListener('scroll', updateHeaderBackground);
+            updateHeaderBackground();
+        })();
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all feature cards and class cards
+        document.querySelectorAll('.feature-card, .class-card, .pricing-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
